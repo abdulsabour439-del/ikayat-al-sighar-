@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#168b78">
+<title>لاحظ بسرعة | عبدالصبور السايح</title>
+<style>
+:root{--green:#138b72;--ink:#183b45;--cream:#fff8e7;--blue:#278bd8;--red:#e95757;--yellow:#f1b92d;--leaf:#62ae52}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#d9f5e8,#e7f4ff 55%,#fff1ce);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:850px;margin:auto;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{background:linear-gradient(135deg,#087c69,#21ad8c);color:white;border-radius:22px;padding:12px 18px;box-shadow:0 5px 0 #075c50}
+.brand h1{font-size:clamp(25px,5vw,38px);margin:0}.brand h1::first-letter{font-size:1.12em}.brand p{margin:4px 0 0;font-size:14px}
+.pill{background:#fff;border:2px solid #d4eee5;border-radius:18px;padding:10px 14px;font-weight:bold}
+.screen{background:#ffffffdf;border:3px solid white;border-radius:26px;padding:18px;margin-top:16px;box-shadow:0 10px 30px #386f6b20}
+h2{margin:0 0 10px;font-size:24px}.sub{color:#4b7075;line-height:1.7}
+.start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.world{border:3px solid #dcefe7;border-radius:20px;background:#fff;padding:16px 8px;font-size:20px;font-weight:bold;color:#234}
+.world span{display:block;font-size:42px;margin-bottom:5px}
+.primary{background:linear-gradient(135deg,#18a985,#087d6a);color:#fff;border-radius:18px;padding:14px 22px;font-weight:bold;font-size:20px;box-shadow:0 5px 0 #075d50}
+.secondary{background:#edf7f3;color:#146b5c;border:2px solid #cce9df;border-radius:16px;padding:11px 16px;font-weight:bold}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.progress{height:12px;background:#e8f0ee;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:linear-gradient(90deg,#62c878,#159a7b);width:0%;transition:.3s}
+.question{background:#f5fbf7;border:2px solid #d9eee4;border-radius:22px;padding:14px;text-align:center;margin:12px 0}
+.prompt{font-size:clamp(21px,4vw,28px);font-weight:bold;margin:5px 0 12px}
+.items{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;min-height:118px}
+.item{border-radius:18px;padding:8px 2px;border:3px solid #fff;font-size:clamp(35px,8vw,58px);filter:drop-shadow(0 3px 2px #0002);display:flex;align-items:center;justify-content:center;min-height:78px}.item span{filter:drop-shadow(0 2px 1px #0002)}
+.photo{width:100%;height:160px;object-fit:cover;border-radius:17px;border:3px solid white;box-shadow:0 2px 10px #0002}
+.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.answer{border-radius:18px;padding:10px 3px;color:#18333b;font-weight:bold;border:3px solid #ffffff;box-shadow:0 3px 0 #0002;background:#fff;min-height:78px}
+.answer .dot{display:block;font-size:28px;margin-bottom:3px}
+.answer:active{transform:translateY(2px)}
+.blue{background:#e4f3ff;border-color:#58a9e8}.red{background:#ffe8e8;border-color:#ee7777}.yellow{background:#fff5cf;border-color:#e9c14d}.green{background:#e5f7e7;border-color:#78c27d}
+.feedback{min-height:48px;text-align:center;font-size:21px;font-weight:bold;color:#11866e;padding:10px}
+.teacher{display:flex;align-items:center;gap:12px;background:#fff5df;border:2px solid #ffe2a5;border-radius:18px;padding:10px;margin-top:10px}
+.teacher .face{font-size:42px}.teacher p{margin:0;line-height:1.6;font-weight:bold}
+.footer{text-align:center;color:#58757a;font-size:13px;padding:18px 5px}
+.hidden{display:none!important}
+@media(max-width:480px){.app{padding:9px}.screen{padding:13px}.answers{gap:5px}.answer{font-size:14px;min-height:72px}.items{gap:4px}.item{padding:5px 0}.photo{height:130px}.brand{flex:1}.pill{padding:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><h1>👁️ لاحظ بسرعة</h1><p>اكتشف الاختلاف وتدرّب على قوة الملاحظة</p></div>
+  <div class="pill">⭐ النجوم: <b id="stars">0</b></div>
+  <div class="pill">🏅 المرحلة: <b id="levelName">المستكشف الصغير</b></div>
+ </header>
+
+ <section id="home" class="screen">
+  <h2>أهلًا بك يا بطل الملاحظة! 🌟</h2>
+  <p class="sub">انظر جيدًا إلى مجموعة من الأشياء المتشابهة، ولاحظ لون العنصر المختلف، ثم اختر اللون الصحيح من بين أربعة اختيارات.</p>
+  <div class="start-grid">
+   <button class="world" onclick="chooseWorld('birds')"><span>🐦</span>الطيور</button>
+   <button class="world" onclick="chooseWorld('animals')"><span>🐾</span>الحيوانات</button>
+   <button class="world" onclick="chooseWorld('trees')"><span>🌳</span>الأشجار</button>
+   <button class="world" onclick="chooseWorld('cars')"><span>🚗</span>السيارات</button>
+  </div>
+  <div class="row"><button class="primary" onclick="startGame()">ابدأ اللعب ▶</button><button class="secondary" onclick="say('مرحبًا يا صديقي! هيا نلعب ونكتشف الاختلاف.')">🔊 استمع للمعلمة</button></div>
+  <p class="sub">اللعبة مناسبة للأطفال من ٣ إلى ٦ سنوات، وتعمل دون اتصال بالإنترنت بعد حفظ ملفاتها على الجهاز.</p>
+ </section>
+
+ <section id="game" class="screen hidden">
+  <div class="row"><button class="secondary" onclick="goHome()">⌂ الرئيسية</button><div class="pill">التحدي <b id="round">1</b> / 5</div><div class="pill">⭐ <b id="gameStars">0</b></div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="question">
+   <div class="prompt" id="prompt">لاحظ بسرعة! أي لون مختلف؟</div>
+   <div id="visual"></div>
+  </div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite">فكّر جيدًا، أنت تستطيع!</div>
+  <div class="teacher"><div class="face">👩🏻‍🏫</div><p id="teacherText">أنا معك! خذ وقتك ولاحظ الصور جيدًا.</p></div>
+  <div class="row" style="margin-top:10px"><button class="secondary" onclick="repeatQuestion()">🔊 أعيدي السؤال</button><button id="nextBtn" class="primary hidden" onclick="nextRound()">التحدي التالي ←</button></div>
+ </section>
+
+ <section id="done" class="screen hidden" style="text-align:center">
+  <div style="font-size:65px">🏆🌟</div><h2>أحسنت يا بطل!</h2>
+  <p class="sub" id="resultText">أنهيت التحديات بنجاح.</p>
+  <button class="primary" onclick="startGame()">العب مرة أخرى</button>
+  <button class="secondary" onclick="goHome()">العودة للرئيسية</button>
+ </section>
+ <div class="footer">صاحب الفكرة واللعبة وإعدادها وتصميمها: <b style="font-size:16px;color:#087c69">عبدالصبور السايح</b><br>جميع الحقوق محفوظة</div>
+</div>
+<script>
+const labels=['أزرق','أحمر','أصفر','أخضر'];
+const colors=[
+  {name:'أزرق',hex:'#278bd8',className:'blue',icon:'🔵'},
+  {name:'أحمر',hex:'#e95757',className:'red',icon:'🔴'},
+  {name:'أصفر',hex:'#f1b92d',className:'yellow',icon:'🟡'},
+  {name:'أخضر',hex:'#62ae52',className:'green',icon:'🟢'}
+];
+const worlds={
+  birds:{name:'الطيور',icon:'🐦',sprites:['🐦','🕊️','🦜','🦉','🦆','🐤','🦚'],prompt:'أي طائر لونه مختلف؟',base:'أزرق',diff:'أحمر'},
+  animals:{name:'الحيوانات',icon:'🐾',sprites:['🐱','🐶','🐰','🦊','🐻','🐼','🐸','🐵','🦁'],prompt:'أي حيوان لونه مختلف؟',base:'أخضر',diff:'أصفر'},
+  trees:{name:'الأشجار',icon:'🌳',sprites:['🌳','🌲','🌴','🌵','🌿','🍀','🎄'],prompt:'أي شجرة لونها مختلف؟',base:'أخضر',diff:'أزرق'},
+  cars:{name:'السيارات',icon:'🚗',sprites:['🚗','🚕','🚙','🚌','🚓','🚑','🚒','🚐'],prompt:'أي سيارة لونها مختلف؟',base:'أحمر',diff:'أصفر'}
+};
+const counts=[4,6,8,10,12];
+const levels=[
+  {name:'المستكشف الصغير'},
+  {name:'صاحب العين الذكية'},
+  {name:'بطل الملاحظة'},
+  {name:'عين الصقر'},
+  {name:'خبير الاختلاف'}
+];
+let world='birds',round=0;
+let stars=0;
+try{stars=Number(localStorage.getItem('l7z_stars')||0)}catch(e){stars=0}
+if(!Number.isFinite(stars)||stars<0) stars=0;
+let answered=false,correct='أحمر';
+
+document.getElementById('stars').textContent=stars;
+function say(t){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang='ar';u.rate=.88;u.pitch=1.08;
+    const voices=window.speechSynthesis.getVoices();
+    const v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));
+    if(v)u.voice=v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function chooseWorld(w){if(worlds[w])world=w;startGame()}
+function goHome(){show('home')}
+function show(id){
+  ['home','game','done'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+}
+function startGame(){
+  round=0;
+  document.getElementById('levelName').textContent=levels[0].name;
+  show('game');
+  renderRound();
+}
+function shuffle(a){
+  const result=[...a];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function renderRound(){
+  answered=false;
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('round').textContent=round+1;
+  document.getElementById('bar').style.width=(round/5*100)+'%';
+  document.getElementById('levelName').textContent=levels[round].name;
+  const w=worlds[world],count=counts[round];
+  document.getElementById('prompt').textContent='لاحظ بسرعة! '+w.prompt;
+  document.getElementById('teacherText').textContent='انظر جيدًا إلى المجموعة، ثم اختر لون العنصر المختلف.';
+  const base=colors.find(c=>c.name===w.base);
+  const diff=colors.find(c=>c.name===w.diff);
+  correct=diff.name;
+  const odd=Math.floor(Math.random()*count);
+  const arr=Array.from({length:count},(_,i)=>i===odd?diff:base);
+  const visual=document.getElementById('visual');
+  visual.innerHTML='<div class="items" role="img" aria-label="مجموعة من '+w.name+'، معظمها باللون '+base.name+' وعنصر واحد باللون '+diff.name+'">'+
+    arr.map((c,i)=>{const shape=w.sprites[Math.floor(Math.random()*w.sprites.length)];return '<div class="item" aria-label="'+(i===odd?'اللون '+diff.name:'اللون '+base.name)+'" style="background:'+c.hex+';border-color:'+c.hex+'"><span aria-hidden="true">'+shape+'</span></div>'}).join('')+
+    '</div>';
+  const answerSet=shuffle(colors);
+  document.getElementById('answers').innerHTML=answerSet.map(c=>
+    `<button class="answer ${c.className}" onclick="answer('${c.name}')" aria-label="اختيار اللون ${c.name}"><span class="dot">${c.icon}</span>${c.name}</button>`
+  ).join('');
+  document.getElementById('feedback').textContent='فكّر جيدًا، أنت تستطيع!';
+  document.getElementById('gameStars').textContent=stars;
+  repeatQuestion();
+}
+function repeatQuestion(){say('لاحظ بسرعة! '+worlds[world].prompt)}
+function answer(a){
+  if(answered)return;
+  answered=true;
+  const ok=a===correct;
+  const fb=document.getElementById('feedback');
+  const tt=document.getElementById('teacherText');
+  if(ok){
+    stars++;
+    try{localStorage.setItem('l7z_stars',String(stars))}catch(e){}
+    document.getElementById('stars').textContent=stars;
+    document.getElementById('gameStars').textContent=stars;
+    fb.textContent='🌟 أحسنت! عينك قوية!';
+    tt.textContent='رائع يا بطل! لقد اكتشفت اللون المختلف.';
+    say('أحسنت! عينك قوية! أنا فخورة بك!');
+  }else{
+    fb.textContent='💚 محاولة جميلة! اللون الصحيح هو: '+correct;
+    tt.textContent='لا بأس، نتعلم بالمحاولة. أنت تستطيع!';
+    say('محاولة جميلة! اللون الصحيح هو '+correct+'. هيا نكمل معًا.');
+  }
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextRound(){
+  round++;
+  if(round>=5){
+    document.getElementById('bar').style.width='100%';
+    document.getElementById('resultText').textContent='أنهيت خمسة تحديات في عالم '+worlds[world].name+'. رصيدك الآن '+stars+' نجمة. أحسنت!';
+    show('done');
+    say('تهانينا! لقد أصبحت بطل الملاحظة!');
+    return;
+  }
+  renderRound();
+}
+</script>
+</body></html>
